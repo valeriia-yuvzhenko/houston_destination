@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/heavy_metal.css">
+    <title>Houston</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript">// <![CDATA[
+    function loading() {
+        $("#loading").show();
+        $("#content").hide();
+    }
+
+    // ]]></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var storedFileName = sessionStorage.getItem('selectedFileName');
+            var fileNameDisplay = document.getElementById('fileNameDisplay');
+
+            if (storedFileName) {
+                fileNameDisplay.textContent = 'Selected file: ' + storedFileName;
+            }
+
+            var fileInput = document.getElementById('fileInput');
+            fileInput.addEventListener('change', function () {
+                if (fileInput.files.length > 0) {
+                    var selectedFileName = fileInput.files[0].name;
+                    fileNameDisplay.textContent = 'Selected file: ' + selectedFileName;
+                    sessionStorage.setItem('selectedFileName', selectedFileName);
+                } else {
+                    fileNameDisplay.textContent = 'No file selected';
+                    sessionStorage.removeItem('selectedFileName');
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+<div class="loader" id="loading" hidden="hidden"></div>
+<form id="mainForm" method="post" enctype="multipart/form-data">
+    <h1>Houston control center</h1>
+    {% if error %}
+        <p class=error><strong>Error:</strong> {{ error }}
+    {% endif %}
+    <br>
+    <input type="file" name="file" id="fileInput">
+    <label>
+        Key passphrase (optional)
+        <input type="text" name="passphrase"/>
+    </label>
+    <p id="fileNameDisplay">{{ selected_private_key }}</p>
+    <br>
+    <div>
+        <h3>Select services:</h3>
+        {{ service_checkbox_table_place }}
+    </div>
+    <div>
+        <h3>Get table from:</h3>
+        <input type="submit" name="connectButton" value="Voyager" onclick="loading();" class="{% if selected_button == 'Voyager' %}highlight{% endif %}"/>
+        <input type="submit" name="connectButton" value="Pioneer" onclick="loading();" class="{% if selected_button == 'Pioneer' %}highlight{% endif %}"/>
+        <input type="submit" name="connectButton" value="Mariner" onclick="loading();" class="{% if selected_button == 'Mariner' %}highlight{% endif %}"/>
+        <input type="submit" name="connectButton" value="Genesis" onclick="loading();" class="{% if selected_button == 'Genesis' %}highlight{% endif %}"/>
+    </div>
+    <br>
+    <div>
+        <h3>Click Ignition after modifying values and wait</h3>
+        <input type="submit" name="start" class="big-red-button" value="Ignition" onclick="loading();"
+               {% if not enable_button %}disabled{% endif %}/>
+    </div>
+    <div id="content">
+        <br>
+        <div id="tableContainer">
+            {{ table_place }}
+        </div>
+</form>
+</div>
+</body>
+</html>
