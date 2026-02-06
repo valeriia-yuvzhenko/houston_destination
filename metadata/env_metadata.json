@@ -1,0 +1,27 @@
+The provided content is JSON data, not Python code. JSON is compatible with both Python 2 and Python 3 without modification. If you need this data to be used in Python 3, you can load it using the `json` module. Below is an example of how to load and use this JSON data in Python 3:
+
+import json
+
+data = {
+    "voyager": {
+        "count": 3,
+        "host": "marcopolonetwork.com"
+    },
+    "pioneer": {
+        "count": 3,
+        "host": "marcopolonetwork.com"
+    },
+    "mariner": {
+        "count": 4,
+        "host": "marcopolonetwork.com"
+    },
+    "genesis": {
+        "count": 4,
+        "host": "marcopolonetwork.com"
+    }
+}
+
+json_data = json.dumps(data)
+parsed_data = json.loads(json_data)
+
+print(parsed_data)

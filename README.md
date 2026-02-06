@@ -1,27 +1,50 @@
-# Houston control center
+from flask import Flask, request, jsonify, render_template
+import json
+import paramiko
+import os
 
-This app allows you to reduce your daily routine using kubectl commands. It allows you to change image versions and inspect current image versions of certain services through UI instead of using command lines
+app = Flask(__name__)
 
-## Installation and run
+@app.route('/')
+def index():
+    return render_template('index.html')
 
-Using a prepared Dockerfile
+@app.route('/upload_key', methods=['POST'])
+def upload_key():
+    if 'file' not in request.files:
+        return jsonify({'error': 'No file part'}), 400
+    file = request.files['file']
+    if file.filename == '':
+        return jsonify({'error': 'No selected file'}), 400
+    key_path = os.path.join('keys', file.filename)
+    file.save(key_path)
+    return jsonify({'message': 'Key uploaded successfully', 'key_path': key_path})
 
-```bash
-1. Clone repository
-git clone https://github.com/okornilov-lohika-tix/houston.git
-2. Navigate to project directory
-3. Edit connection_data.json file with relevant data for ssh connection to Bastion
-4. Build an image from Dockerfile: docker  build . --tag houston
-5. Run docker container from the image: docker run -d -p 5000:5000 houston
-6. Open http://127.0.0.1:5000/
-```
+@app.route('/services', methods=['POST'])
+def services():
+    data = request.json
+    selected_services = data.get('services', [])
+    platform = data.get('platform', '')
+    # Simulate processing services
+    response_data = {
+        'platform': platform,
+        'services': selected_services,
+        'status': 'Processed'
+    }
+    return jsonify(response_data)
 
-## Usage
+@app.route('/update_service', methods=['POST'])
+def update_service():
+    data = request.json
+    service_name = data.get('service_name', '')
+    new_image_version = data.get('new_image_version', '')
+    # Simulate updating service
+    response_data = {
+        'service_name': service_name,
+        'new_image_version': new_image_version,
+        'status': 'Updated'
+    }
+    return jsonify(response_data)
 
-1. Upload your bastion private key by using "Choose file" button. (You can also provide key password if it applies)
-2. With checkboxes select needed services.
-   Note that amount of selected services affects overall performance.
-3. Press button with needed platform eg. Voyager
-4. Wait till spinner dissapear and inspect given table.
-5. (optional) Modify relevant service with new image version and press Ignition button
-   Note that if you want to refresh your data you can press eiher env name button or Ignition. In case "New Image version" fields are empty Ignition button works as refresh.
+if __name__ == '__main__':
+    app.run(debug=True)

@@ -1,0 +1,110 @@
+{
+  "assets": {
+    "name": "assets",
+    "short_name": null,
+    "project_name": "ng-assets",
+    "corda_image_name": "ng-assets-cordapp"
+  },
+  "corda": {
+    "name": "corda",
+    "short_name": null,
+    "project_name": null,
+    "corda_image_name": "ng-corda"
+  },
+  "cross-module-reporting": {
+    "name": "cross-module-reporting",
+    "short_name": null,
+    "project_name": "ng-cross-module-reporting",
+    "corda_image_name": null
+  },
+  "entities": {
+    "name": "entities",
+    "short_name": null,
+    "project_name": "ng-entities",
+    "corda_image_name": null
+  },
+  "financing": {
+    "name": "financing",
+    "short_name": null,
+    "project_name": "ng-financing",
+    "corda_image_name": "ng-financing-cordapp"
+  },
+  "flip": {
+    "name": "flip",
+    "short_name": null,
+    "project_name": "ng-flip",
+    "corda_image_name": null
+  },
+  "notifications": {
+    "name": "notifications",
+    "short_name": null,
+    "project_name": "ng-notifications",
+    "corda_image_name": null
+  },
+  "open-accounts": {
+    "name": "open-accounts",
+    "short_name": "oa",
+    "project_name": "ng-open-accounts",
+    "corda_image_name": "ng-open-accounts-cordapp"
+  },
+  "orchestration": {
+    "name": "orchestration",
+    "short_name": null,
+    "project_name": "ng-orchestration",
+    "corda_image_name": null
+  },
+  "payment-files": {
+    "name": "payment-files",
+    "short_name": null,
+    "project_name": "ng-payment-files",
+    "corda_image_name": null
+  },
+  "payments": {
+    "name": "payments",
+    "short_name": null,
+    "project_name": "ng-payments",
+    "corda_image_name": "ng-payments-cordapp"
+  },
+  "platform-owner-settings": {
+    "name": "platform-owner-settings",
+    "short_name": "pos",
+    "project_name": "ng-platform-owner-settings",
+    "corda_image_name": "ng-platform-owner-settings-cordapp"
+  },
+  "program": {
+    "name": "program",
+    "short_name": null,
+    "project_name": "ng-program",
+    "corda_image_name": "ng-program-cordapp"
+  },
+  "reporting": {
+    "name": "reporting",
+    "short_name": null,
+    "project_name": "ng-reporting",
+    "corda_image_name": null
+  },
+  "supplier-pay": {
+    "name": "supplier-pay",
+    "short_name": "sp",
+    "project_name": "ng-supplier-pay",
+    "corda_image_name": "ng-supplier-pay-cordapp"
+  },
+  "supplier-pay-reporting": {
+    "name": "supplier-pay-reporting",
+    "short_name": null,
+    "project_name": "ng-supplier-pay-reporting",
+    "corda_image_name": null
+  },
+  "ui": {
+    "name": "ui",
+    "short_name": null,
+    "project_name": "ng-ui-boa",
+    "corda_image_name": null
+  },
+  "configuration": {
+    "name": "configuration",
+    "short_name": null,
+    "project_name": "ng-configuration",
+    "corda_image_name": null
+  }
+}
